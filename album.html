@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  PAGE D'ALBUM (une seule page pour tous les albums)
+  L'album affiché dépend de l'adresse : album.html?id=pourquoi
+  Le contenu (titre, morceaux, images...) est rempli automatiquement
+  par script.js à partir de musique.js. Pour changer le contenu,
+  modifie musique.js, pas ce fichier.
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="img/favicon_release.ico">
+
+    <!-- Lecteur audio -->
+    <script src="js/amplitude.min.js"></script>
+
+    <!-- Moteur 3D pour le nuage d'images -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./js/three.module.js",
+            "orbit": "./js/orbit-controls.js"
+        }
+    }
+    </script>
+    <script src="js/canvas.js" type="module"></script>
+</head>
+<body class="album">
+
+<main id="page">
+
+    <!-- ===================== PARTIE ÉCOUTE (gauche sur ordi) ===================== -->
+    <section id="ecoute">
+
+        <div id="entete">
+            <div class="pochette-et-menu">
+                <img id="pochette" class="pochette" alt="Pochette">
+
+                <!-- Menu sur ordi -->
+                <nav class="menu-album ordi">
+                    <a class="icone icone-retour" href="musique.html" title="Retour aux albums"></a>
+                    <div class="icone icone-partager bouton-partager" title="Partager"></div>
+                    <div class="icone icone-telecharger bouton-telecharger" title="Télécharger l'album"></div>
+                </nav>
+            </div>
+
+            <div id="infos">
+                <h2 id="titre"></h2>
+                <p id="artiste"></p>
+                <p id="date"></p>
+                <p id="description"></p>
+            </div>
+        </div>
+
+        <!-- Menu sur téléphone -->
+        <nav class="menu-album mobile">
+            <a class="icone icone-retour" href="musique.html" title="Retour aux albums"></a>
+            <div class="icone icone-partager bouton-partager" title="Partager"></div>
+            <div class="icone icone-telecharger bouton-telecharger" title="Télécharger l'album"></div>
+        </nav>
+
+        <!-- La tracklist (remplie par script.js) -->
+        <div id="morceaux"></div>
+
+        <div class="centre">
+            <div class="mobile fleche" id="derouler"></div>
+        </div>
+
+    </section>
+
+    <!-- ===================== NUAGE D'IMAGES 3D (droite sur ordi) ===================== -->
+    <section id="canvas">
+        <div class="cache" id="images-nuage"></div>
+        <div class="mobile fleche retourne" id="remonter"></div>
+    </section>
+
+</main>
+
+<!-- Pochette agrandie + voile -->
+<img id="pochette-grande" class="cache" alt="Pochette">
+<div id="voile" class="cache"></div>
+
+<!-- ===================== LECTEUR EN BAS ===================== -->
+<footer id="lecteur">
+    <progress class="amplitude-song-played-progress" id="progression-lecteur"></progress>
+    <div id="lecteur-fond">
+        <div id="commandes">
+            <div class="bouton amplitude-prev"></div>
+            <div class="bouton amplitude-play-pause" id="play-lecteur"></div>
+            <div class="bouton amplitude-next"></div>
+        </div>
+        <div id="en-cours">
+            <span data-amplitude-song-info="name"></span>
+            <span data-amplitude-song-info="artist"></span>
+        </div>
+        <div id="temps">
+            <span class="amplitude-current-minutes"></span>:<span class="amplitude-current-seconds"></span>/<span class="amplitude-duration-minutes"></span>:<span class="amplitude-duration-seconds"></span>
+        </div>
+    </div>
+</footer>
+
+<script src="musique.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

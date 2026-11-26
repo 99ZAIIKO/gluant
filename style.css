@@ -1,0 +1,463 @@
+/*
+=====================================================================
+  STYLE.CSS : LE DESIGN DE TOUT LE SITE
+=====================================================================
+  Les COULEURS et la POLICE se règlent dans musique.js (plus simple).
+  Ce fichier sert si tu veux changer la mise en page, les tailles, etc.
+
+  Organisation :
+    1. Base commune (reset, variables, textes, icônes, pop-ups)
+    2. Pages du site    → accueil, musique, visuels, à propos (.page)
+    3. Page d'album     → règles qui commencent par .album
+    4. Adaptations tablette (600px+) et ordi (1000px+) en bas
+
+  Rappel : .classe   #id   balise
+  Le site est pensé d'abord pour téléphone ; les blocs @media en bas
+  ajustent l'affichage pour les écrans plus larges.
+=====================================================================
+*/
+
+
+/* =================================================================
+   1. BASE COMMUNE
+   ================================================================= */
+
+/* Variables : valeurs par défaut, remplacées par celles de musique.js */
+:root {
+    --fond: #ffffff;        /* fond de la page */
+    --texte: #0000ff;       /* texte */
+    --accent: #0000ff;      /* liens, icônes, boutons */
+    --lecteur: #0000ff;     /* fond du lecteur du bas */
+    --espace: 1rem;         /* espacement standard */
+    --petit-espace: 0.5rem; /* petit espacement */
+}
+
+/* Reset : on enlève les styles par défaut des navigateurs */
+*, *::before, *::after { box-sizing: border-box; }
+img, canvas, svg { display: block; height: auto; max-width: 100%; }
+body, h1, h2, h3, p { margin: 0; padding: 0; }
+h1, h2, h3 { font-size: 100%; font-weight: normal; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: "police-site", sans-serif;   /* police choisie dans musique.js */
+}
+
+::selection { color: var(--fond); background: var(--texte); }
+
+section { margin: var(--espace); }
+
+/* Tailles de texte sur téléphone (vw = % de la largeur de l'écran) */
+h2 { font-size: 8vw; }
+h3 { font-size: 30px; }
+p  { font-size: 4vw; max-width: 65ch; overflow-wrap: break-word; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--texte); text-decoration: underline; transition: 0.2s; }
+
+/* Éléments cachés (le JavaScript ajoute/enlève cette classe) */
+.cache { display: none !important; }
+
+/* Visible seulement sur ordi / seulement sur téléphone */
+.ordi { display: none; }
+
+/* Ombre légère réutilisée sur les images */
+.pochette, .photo-artiste { box-shadow: 3px 4px 5px 0 rgba(0, 0, 0, 0.12); }
+
+/* ICÔNES : un carré de couleur --accent découpé par une image SVG (masque).
+   Changer --accent change donc la couleur de toutes les icônes. */
+.icone {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background: var(--accent);
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+    cursor: pointer;
+}
+.icone-partager    { -webkit-mask-image: url(img/copy.svg);     mask-image: url(img/copy.svg); }
+.icone-reseaux     { -webkit-mask-image: url(img/share.svg);    mask-image: url(img/share.svg); }
+.icone-apropos     { -webkit-mask-image: url(img/about.svg);    mask-image: url(img/about.svg); }
+.icone-soutien     { -webkit-mask-image: url(img/tips.svg);     mask-image: url(img/tips.svg); }
+.icone-telecharger { -webkit-mask-image: url(img/download.svg); mask-image: url(img/download.svg); }
+.icone-retour      { -webkit-mask-image: url(img/arrow.svg);    mask-image: url(img/arrow.svg); transform: rotate(90deg); }
+
+/* Le bouton télécharger clignote pendant la préparation du zip */
+.en-cours { animation: clignote 0.8s infinite alternate; cursor: wait; }
+@keyframes clignote { to { opacity: 0.2; } }
+
+/* Voile semi-transparent derrière une pop-up ou la pochette agrandie */
+#voile {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background-color: var(--fond);
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+/* =================================================================
+   2. PAGES DU SITE (accueil, musique, visuels, à propos)
+   Toutes ces pages ont la classe .page sur le <body>
+   ================================================================= */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.page main {
+    flex: 1;                            /* pousse le pied de page tout en bas */
+    padding: 0 var(--espace);
+}
+.page main > h2 { margin: calc(var(--espace) * 2) 0 var(--espace); }
+
+/* ---- Menu en haut de page ---- */
+#menu-site {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--petit-espace) var(--espace);
+    padding: var(--espace);
+}
+.menu-nom { font-size: 1.2rem; }
+.menu-liens { display: flex; flex-wrap: wrap; gap: var(--espace); }
+.menu-liens a.actif { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- Pied de page ---- */
+#pied {
+    padding: calc(var(--espace) * 2) var(--espace);
+    display: flex;
+    flex-direction: column;
+    gap: var(--petit-espace);
+    opacity: 0.8;
+}
+#pied p { font-size: 0.9rem; }
+
+/* ---- Musique ---- */
+.musique #albums {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--espace) * 2);
+    margin-bottom: calc(var(--espace) * 3);
+}
+.album-vignette {
+    display: flex;
+    flex-direction: column;
+    gap: var(--petit-espace);
+    margin: 0;
+}
+.album-vignette .pochette:hover { filter: brightness(130%); transition: 0.25s; }
+
+.musique #amis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace);
+    margin: 0;
+}
+
+/* ---- Visuels / À propos ---- */
+.bientot { opacity: 0.6; }
+.credit { margin-top: calc(var(--espace) * 3); font-size: 0.9rem; opacity: 0.8; }
+
+
+/* =================================================================
+   2 bis. PAGE D'ACCUEIL (animation ASCII sur fond noir)
+   Les couleurs viennent des réglages "accueil" de musique.js.
+   ================================================================= */
+
+.accueil {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+    --gluant-lumiere: #8cff5a;
+}
+#ascii {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+#accueil-bas {
+    position: fixed;
+    left: 0; right: 0; bottom: 5vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--gluant-lumiere);
+    pointer-events: none;            /* laisse passer la souris vers l'animation */
+}
+#legende:not(:empty)::after { content: "_"; animation: curseur 1s steps(1) infinite; }
+@keyframes curseur { 50% { opacity: 0; } }
+#portes { display: flex; gap: 2.5rem; pointer-events: auto; }
+#portes a { color: var(--gluant-lumiere); opacity: 0.75; transition: opacity 0.2s; }
+#portes a:hover { opacity: 1; }
+
+/* Arrivée depuis l'accueil : la page reste cachée le temps que
+   le rideau de taches soit prêt (voir js/glissement.js) */
+html.gluant-arrivee body { opacity: 0; }
+#glissement {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+/* Panneau de réglages (seulement avec ?reglages dans l'adresse) */
+#reglages {
+    position: fixed;
+    top: 10px; right: 10px;
+    width: 300px;
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+    z-index: 1000;
+    padding: 12px;
+    background: rgba(10, 10, 10, 0.9);
+    border: 1px solid #444;
+    color: #ddd;
+    font: 12px/1.4 system-ui, sans-serif;
+}
+#reglages .reglages-haut { display: flex; justify-content: space-between; align-items: center; }
+#reglages h4 { margin: 14px 0 6px; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+#reglages label { display: block; margin-bottom: 8px; }
+#reglages label.ligne { display: flex; justify-content: space-between; align-items: center; }
+#reglages input[type=text], #reglages input[type=range], #reglages textarea { width: 100%; box-sizing: border-box; }
+#reglages input[type=text], #reglages textarea { background: #111; color: #ddd; border: 1px solid #444; font-family: monospace; padding: 3px; }
+#reglages button { margin: 10px 6px 4px 0; padding: 5px 10px; cursor: pointer; }
+#reglages .aide { color: #999; margin-top: 6px; }
+
+
+/* =================================================================
+   3. PAGE D'ALBUM
+   ================================================================= */
+
+.album p { font-size: 3.3vw; max-width: 50ch; }
+
+/* Toute la page fait la hauteur de l'écran */
+.album #page { height: 100vh; }
+
+/* Partie écoute : infos + tracklist */
+.album #ecoute {
+    display: flex;
+    flex-direction: column;
+    gap: 4vw;
+    overflow-y: auto;
+}
+
+/* Pochette (1 part) + titre/date (2 parts) */
+.album #entete {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--espace);
+}
+.album .pochette { cursor: zoom-in; }
+
+.album #infos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--petit-espace);
+}
+
+/* Menu retour / partager / télécharger
+   (2 versions : .mobile sous l'en-tête sur téléphone, .ordi à côté de la pochette sur ordi) */
+.menu-album {
+    display: flex;
+    justify-content: space-around;
+}
+.menu-album.ordi { display: none; }
+
+/* Pochette agrandie au centre de l'écran */
+#pochette-grande {
+    position: fixed;
+    z-index: 999;
+    inset: 0 0 8vh 0;
+    margin: auto;
+    width: 80vw;
+    max-width: 80vh;
+    box-shadow: 3px 4px 5px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* ---- Tracklist ---- */
+
+/* Sur téléphone, hauteur limitée ; la flèche la déroule */
+#morceaux {
+    height: 20vh;
+    overflow-y: auto;
+    transition: height 0.2s;
+}
+#morceaux.deroule { height: 60vh; }
+
+.morceau {
+    display: flex;
+    gap: var(--espace);
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 var(--espace) var(--petit-espace) 0;
+}
+.morceau-infos { width: 100%; display: flex; flex-direction: column; }
+.morceau-ligne { display: flex; justify-content: space-between; }
+.morceau-titre { display: flex; gap: var(--petit-espace); }
+.morceau-duree { margin-left: var(--petit-espace); }
+
+/* Zone de clic agrandie autour des barres de progression */
+.zone-progression { cursor: pointer; padding-bottom: 6px; margin-bottom: -6px; }
+
+/* ---- Boutons du lecteur (play, pause, précédent, suivant) ----
+   Amplitude ajoute tout seul les classes amplitude-paused / amplitude-playing */
+.bouton {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    cursor: pointer;
+    background: var(--accent);
+    -webkit-mask: center / 60% no-repeat;
+    mask: center / 60% no-repeat;
+}
+.amplitude-play-pause.amplitude-paused  { -webkit-mask-image: url(img/play.svg);     mask-image: url(img/play.svg); }
+.amplitude-play-pause.amplitude-playing { -webkit-mask-image: url(img/pause.svg);    mask-image: url(img/pause.svg); }
+.amplitude-prev                         { -webkit-mask-image: url(img/previous.svg); mask-image: url(img/previous.svg); }
+.amplitude-next                         { -webkit-mask-image: url(img/next.svg);     mask-image: url(img/next.svg); }
+
+/* Barres de progression : partie restante = --accent, partie jouée = --lecteur */
+progress.amplitude-song-played-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: var(--petit-espace);
+    border: none;
+    background-color: var(--accent);
+    cursor: pointer;
+}
+progress::-webkit-progress-bar   { background-color: var(--accent); }
+progress::-webkit-progress-value { background-color: var(--lecteur); }
+progress::-moz-progress-bar      { background-color: var(--lecteur); }
+
+/* ---- Lecteur fixé en bas de l'écran ---- */
+#lecteur {
+    position: fixed;
+    z-index: 997;
+    bottom: 0; left: 0; right: 0;
+    box-shadow: 1px 5px 13px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Sa barre de progression, plus épaisse */
+#progression-lecteur { height: 12px; margin: 0; }
+#progression-lecteur,
+#progression-lecteur::-webkit-progress-bar { background-color: var(--fond); }
+#progression-lecteur::-webkit-progress-value { background-color: var(--accent); }
+#progression-lecteur::-moz-progress-bar      { background-color: var(--accent); }
+
+#lecteur-fond {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace);
+    height: 8vh;
+    min-height: 56px;
+    padding: 0 var(--espace);
+    background-color: var(--lecteur);
+    color: white;                       /* texte du lecteur */
+}
+#lecteur .bouton { background: white; } /* icônes du lecteur */
+
+#commandes { display: flex; align-items: center; gap: var(--petit-espace); }
+
+/* Titre + artiste en cours, coupés avec "..." si trop longs */
+#en-cours {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+#en-cours span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#temps { white-space: nowrap; }
+
+/* ---- Nuage 3D ---- */
+#canvas { margin: 0; position: relative; }
+
+/* Flèches (dérouler la tracklist, remonter du nuage) */
+.centre { display: flex; justify-content: center; }
+.fleche {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    background: var(--accent);
+    -webkit-mask: url(img/arrow.svg) center / contain no-repeat;
+    mask: url(img/arrow.svg) center / contain no-repeat;
+}
+.retourne { transform: rotate(180deg); }
+#remonter {
+    position: fixed;
+    bottom: calc(8vh + var(--espace) * 2);
+    right: var(--espace);
+}
+
+
+/* =================================================================
+   4. TABLETTE (écrans de 600px de large et plus)
+   ================================================================= */
+
+@media screen and (min-width: 600px) {
+
+    p, .album p { font-size: 2vw; }
+    .page main { padding: 0 calc(var(--espace) * 2); }
+    #menu-site, #pied { padding-left: calc(var(--espace) * 2); padding-right: calc(var(--espace) * 2); }
+
+    /* Les albums en grille */
+    .musique #albums {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    }
+}
+
+
+/* =================================================================
+   5. ORDINATEUR (écrans de 1000px de large et plus)
+   ================================================================= */
+
+@media screen and (min-width: 1000px) {
+
+    h2 { font-size: 40px; }
+    p, .album p { font-size: 17px; }
+
+    .ordi { display: block; }
+    .mobile { display: none !important; }
+
+    /* Accueil */
+    .album-vignette .pochette { max-width: 400px; }
+
+    /* Album : 2 colonnes, écoute à gauche, nuage 3D à droite */
+    .album #page { display: grid; grid-template-columns: 1fr 2fr; }
+    .album #entete { display: flex; flex-direction: column; }
+    .pochette-et-menu { display: grid; grid-template-columns: 1fr 1fr; }
+    .album .menu-album.ordi {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--espace);
+        margin-right: var(--espace);
+    }
+
+    /* La tracklist s'affiche en entier */
+    #morceaux { height: auto; overflow: visible; margin-bottom: calc(var(--espace) * 5); }
+    .morceau { margin-bottom: var(--espace); }
+}
+
+@media screen and (min-width: 1200px) {
+    .album .menu-album.ordi { flex-direction: row; justify-content: flex-end; }
+}

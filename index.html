@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  PAGE D'ACCUEIL : fond noir + animation ASCII "gluant".
+  L'animation est dans js/gluant.js, ses réglages dans musique.js
+  (rubrique "accueil"). Pour les régler en direct avec des curseurs :
+      http://localhost:8000/index.html?reglages
+  Les liens en bas viennent du menu de musique.js.
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gluant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="img/favicon_index.ico">
+</head>
+<body class="accueil">
+
+<!-- L'animation est dessinée dans ce canvas -->
+<canvas id="ascii"></canvas>
+
+<div id="accueil-bas">
+    <div id="legende"></div>
+    <nav id="portes"></nav>
+</div>
+
+<script src="musique.js"></script>
+<script src="js/gluant.js"></script>
+<script src="js/reglages-accueil.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

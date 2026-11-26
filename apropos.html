@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  PAGE À PROPOS : ta page perso (à construire à une étape suivante).
+  Le crédit HzMycelium en bas se modifie ici.
+  Le menu, le pied de page et le contenu sont remplis automatiquement
+  par script.js à partir de musique.js : pour changer le contenu,
+  modifie musique.js, pas ce fichier.
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="img/favicon_index.ico">
+    <script>try { if (sessionStorage.getItem("gluant-transition")) document.documentElement.classList.add("gluant-arrivee"); } catch (e) {}</script>
+</head>
+<body class="page apropos">
+
+<!-- Menu (rempli par script.js) -->
+<nav id="menu-site"></nav>
+
+<main>
+    <h2>À propos</h2>
+
+    <!-- Bientôt : ton carnet perso (étape suivante) -->
+    <p class="bientot">Bientôt ici.</p>
+
+    <!-- Crédit du site, tu peux le garder ou le supprimer -->
+    <p class="credit">
+        Site construit à partir de <a href="https://hzmycelium.xyz/" target="_blank" rel="noopener">HzMycelium</a>,
+        un générateur de site pour musicien·nes indépendant·es créé par Lélio.
+    </p>
+</main>
+
+<!-- Pied de page : réseaux, soutien, partager (rempli par script.js) -->
+<footer id="pied"></footer>
+
+<script src="musique.js"></script>
+<script src="script.js"></script>
+<!-- Suite de l'explosion de l'accueil : les taches glissent vers le bas -->
+<script src="js/glissement.js"></script>
+
+</body>
+</html>

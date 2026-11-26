@@ -1,0 +1,44 @@
+TON SITE : MODE D'EMPLOI RAPIDE
+================================
+
+STRUCTURE
+  index.html     page d'accueil (animation ASCII gluant)
+  musique.html   la liste des albums
+  visuels.html   la galerie (à venir)
+  apropos.html   ta page perso (à venir)
+  album.html     UNE page pour tous les albums (album.html?id=trashbag)
+  (toutes ces pages sont des squelettes remplis automatiquement)
+  musique.js     ★ LE FICHIER À MODIFIER : nom, bio, menu, liens, couleurs, albums, morceaux
+  script.js      construit les pages, le lecteur, le zip (pas besoin d'y toucher)
+  style.css      le design (mise en page, tailles)
+  js/            animation de l'accueil (gluant.js) + lecteur audio et 3D
+  img/           ta photo + icônes
+  fonts/         polices
+  albums/        un dossier par album : MP3 + cover.jpg + images/ (nuage 3D)
+
+RÉGLER L'ANIMATION DE L'ACCUEIL
+  Ouvre http://localhost:8000/index.html?reglages
+  Bouge les curseurs, puis "Copier les réglages" et colle le texte
+  dans musique.js à la place de la rubrique accueil: { ... },
+  (ou modifie directement les valeurs dans musique.js)
+
+AJOUTER UN MORCEAU
+  1. Mets le MP3 dans le dossier de l'album (nom sans accents ni espaces)
+  2. Ajoute une ligne dans "morceaux" de cet album, dans musique.js
+  C'est tout : numéro, durée, lecteur et zip de téléchargement suivent.
+
+AJOUTER UN ALBUM
+  1. Crée albums/nomalbum/ avec les MP3, cover.jpg et un dossier images/
+  2. Copie un bloc d'album dans musique.js et adapte-le
+  Il apparaît tout seul sur la page Musique.
+
+TESTER
+  Double-clic sur lancer-site.bat
+  (ou dans un terminal, dans ce dossier : python -m http.server
+  puis ouvre http://localhost:8000)
+  (double-cliquer sur index.html ne marche pas : le navigateur bloque
+  le lecteur et le nuage 3D en mode fichier local)
+
+METTRE EN LIGNE
+  Envoie tout le contenu de ce dossier sur ton hébergeur
+  (Netlify : glisser-déposer le dossier ; FTP : dans le dossier www).

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  PAGE MUSIQUE : la liste des albums.
+  Le menu, le pied de page et le contenu sont remplis automatiquement
+  par script.js à partir de musique.js : pour changer le contenu,
+  modifie musique.js, pas ce fichier.
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musique</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="img/favicon_index.ico">
+    <script>try { if (sessionStorage.getItem("gluant-transition")) document.documentElement.classList.add("gluant-arrivee"); } catch (e) {}</script>
+</head>
+<body class="page musique">
+
+<!-- Menu (rempli par script.js) -->
+<nav id="menu-site"></nav>
+
+<main>
+    <h2>Musique</h2>
+
+    <!-- La liste des albums (chaque pochette ouvre la page de l'album) -->
+    <article id="albums"></article>
+
+    <section id="amis">
+        <h2>À écouter aussi !</h2>
+        <div id="liste-amis"></div>
+    </section>
+</main>
+
+<!-- Pied de page : réseaux, soutien, partager (rempli par script.js) -->
+<footer id="pied"></footer>
+
+<script src="musique.js"></script>
+<script src="script.js"></script>
+<!-- Suite de l'explosion de l'accueil : les taches glissent vers le bas -->
+<script src="js/glissement.js"></script>
+
+</body>
+</html>
